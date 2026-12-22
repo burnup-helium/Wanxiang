@@ -31,8 +31,36 @@
 在克隆后的仓库根目录使用 Python 3.12 执行以下命令。第二条命令会在当前题目的 results 目录生成完整预测和统计表。
 
 ```powershell
-python -m pip install -r coursework/stochastic-process/requirements-pvod.txt
+python -m pip install -r coursework/stochastic-process/problem2/requirements.txt
 python coursework/stochastic-process/problem2/compare.py
 ```
 
 脚本使用 packages/energy-expert/dataset/PVOD/station00.csv。若将单题目录复制到独立作业文件夹中，默认从该作业文件夹同级的 Wanxiang-fork 读取源码和数据。可用 `--repo` 指定其他仓库根目录。
+
+
+## 指标与场景划分
+
+compare.py 调用原项目的三方法评测并输出预测与统计表。scenarios.py 计算整体 MAE、RMSE、Bias、D 高低变化分组、L—R 二维分层，以及典型窗口的数值摘要。
+
+全部阈值使用原训练前缀估计。D 阈值约为 0.07165571，测试低变化 12 窗、高变化 20 窗。L 的两个三分位阈值约为 134.7356 和 187.1584 W/m²，各均值组再用训练 R 中位数划分波动。代码复用项目的数据清理和模型实现。
+
+若已有第一题或原第二题的逐点预测，可直接复核指标和场景，依赖仅为 NumPy、pandas。在仓库根目录运行：
+
+~~~powershell
+python -m pip install numpy pandas
+python coursework/stochastic-process/problem2/compare.py --summarize-only --predictions-dir <已有结果目录> --out-dir <新输出目录>
+~~~
+
+已有结果目录须包含 selection.json 和 test_comparison_forecasts.csv。可省略 --predictions-dir，改从默认 results 读取。--repo 指定包含 packages/energy-expert 的仓库根目录，默认自动从脚本位置查找。
+
+| 数值文件 | 内容 |
+|---|---|
+| test_comparison_scores.csv | 整体 MAE、RMSE 和 Bias |
+| scenario_scores.csv | D 高低变化场景指标 |
+| window_scores.csv | 逐窗误差与 D |
+| windows.csv | 训练及测试窗口的 L、R 和标签 |
+| strata.csv | 六个 L—R 场景的样本数及 MAE |
+| scenario_metadata.json | 数据边界、阈值和输入哈希 |
+| case_summary.json、case_errors.csv | 大误差窗口数值明细 |
+
+本目录评测代码只输出数值数据。完整流程会在训练内部重新选择配置，其浮点结果可能随依赖版本变化。复核报告原数值时使用 --summarize-only 和对应的原始预测。三方法和 D 分组沿用组员原第二题实现，本次整理补充 L—R 二维分层与输入一致性检查。

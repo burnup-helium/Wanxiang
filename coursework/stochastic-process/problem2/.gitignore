@@ -1,0 +1,11 @@
+results/
+output/
+image/
+independent/
+five_methods/
+*.png
+*.svg
+*.pptx
+*.pdf
+*.zip
+第二题_*.md
