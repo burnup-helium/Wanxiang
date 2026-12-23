@@ -1,6 +1,6 @@
 # 随机过程期末实验 · 光伏功率预测
 
-**[实验报告 PDF](coursework/stochastic-process/report.pdf)**　｜　**[汇报 PPT](coursework/stochastic-process/slides.pptx)**　｜　**[代码、数据与复现说明](coursework/stochastic-process/)**
+**[实验报告 PDF](coursework/stochastic-process/实验报告lqc-lzh-shq.pdf)**（[Word 版](coursework/stochastic-process/实验报告lqc-lzh-shq.docx)）　｜　**[汇报 PPT](coursework/stochastic-process/期末汇报lqc-lzh-shq.pptx)**　｜　**[代码、数据与复现说明](coursework/stochastic-process/)**
 
 | 题目 | 实验内容 | 入口 |
 | --- | --- | --- |
