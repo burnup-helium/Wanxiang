@@ -38,7 +38,7 @@ solution validation nMAE = 1.1953%
 
 日照包络、温度分离和功率响应设计沿用组员 LQC V4 的思路。V6 将隐状态的序列推断用于天气判断，保留少量经验校准项。输出的天气权重用于预测，没有真实天气标签可供验证。
 
-[independent/round3](independent/round3/) 保留早期探索代码。正式评测只需本目录的 `solution.py`、`run.py`、`train.csv` 和上面列出的依赖。
+[experiments/independent_round3](experiments/independent_round3/) 保留早期探索代码。正式评测只需本目录的 `solution.py`、`run.py`、`train.csv` 和上面列出的依赖。
 
 ## 复现报告表 5 至表 7
 
