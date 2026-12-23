@@ -1,3 +1,17 @@
+# 随机过程期末实验 · 光伏功率预测
+
+**[实验报告 PDF](coursework/stochastic-process/report.pdf)**　｜　**[代码、数据与复现说明](coursework/stochastic-process/)**
+
+| 题目 | 实验内容 | 入口 |
+| --- | --- | --- |
+| 第一题 | 复现路线 B 的滚动预测，比较两种基线方法 | [代码与结果](coursework/stochastic-process/problem1/) |
+| 第二题 | 按气象预报变化与日内波动分组，比较三种方法的误差 | [代码与场景分析](coursework/stochastic-process/problem2/) |
+| 第三题 | 基于隐马尔可夫模型与混合回归预测次日光伏功率 | [最终模型](coursework/stochastic-process/problem3/solution.py) · [运行与回测](coursework/stochastic-process/problem3/) |
+
+本仓库基于「明月 · 万象」项目开展实验。以下保留原项目说明。
+
+---
+
 [中文](README.md) | [English](README.en.md)
 
 <div align="center">

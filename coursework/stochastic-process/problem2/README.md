@@ -1,5 +1,7 @@
 # 第二题　气象预报变化、日内增量波动与预测方法适用性分析
 
+按[复现说明](../README.md)安装依赖后，在仓库根目录运行 `python coursework/stochastic-process/problem2/compare.py`。程序重新训练三个模型，并生成[总体评分](results/test_comparison_scores.csv)、[变化分组](results/scenario_scores.csv)、[二维分层](results/strata.csv)和[配对明细](results/pairs.csv)。配对表中 `selected=True` 的两行对应正文采用的互不复用窗口对。
+
 第一题通过复现 Agentic Workflow，建立了包含训练、验证和测试阶段的时序预测评测流程。第二题在此基础上进一步考察不同预测方法的适用条件，而不仅依据总体误差对模型排序。
 
 光伏功率序列可以视为离散时间随机过程的一条样本路径。相邻窗口的气象条件具有一定持续性，但天气变化也可能使辐照度和功率曲线的水平及形状发生改变。因此，利用历史功率持续性的预测方法与引入目标窗口气象预报的预测方法，可能在不同条件下具有不同的优势。此外，即使两个窗口的平均辐照度预报相近，其内部的短时波动仍可能不同。

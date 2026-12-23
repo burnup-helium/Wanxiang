@@ -1,0 +1,27 @@
+{
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "training_windows": 97,
+  "test_windows": 32,
+  "change_threshold": 0.07165570593318392,
+  "level_tertiles": [
+    134.735625,
+    187.1584375
+  ],
+  "roughness_medians": {
+    "0": 0.15610576782919644,
+    "1": 0.13737034852875926,
+    "2": 0.1111864252871599
+  },
+  "test_above_training_level_max": 21,
+  "hashes": {
+    "selection": "87d97aa4f0c780d9fdcbc3d65b21af58aed2710cada41c5969f5aa0230a0cdde",
+    "forecasts": "3514cd3470fb8e975db1ee8a472f389c3a01de523a633759d9ffc7a00505bad1",
+    "script": "f1d2720b7cb12415806f5f5524657f7e55d9721dab9dc398105019158372f62d"
+  }
+}

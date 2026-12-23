@@ -1,5 +1,6 @@
 """Compute problem-2 metrics and two scenario schemes from saved forecasts."""
 import hashlib
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -47,6 +48,35 @@ def window_features(frame, start, panel):
         "mean_power": float(target.y.mean()),
         "mean_observed_ghi": float(target[OBSERVED_GHI].mean()),
     }
+
+
+def match_windows(test):
+    """Choose disjoint pairs by NWP alone, then compare power and errors."""
+    candidates = []
+    for a, b in combinations(test.itertuples(index=False), 2):
+        low, high = sorted((a, b), key=lambda w: w.rough)
+        mean = (low.level + high.level) / 2
+        if mean <= 0 or low.rough <= 0:
+            continue
+        gap = abs(low.level - high.level) / mean
+        ratio = high.rough / low.rough
+        if gap <= 0.05 and ratio >= 1.2:
+            candidates.append((gap, ratio, low, high))
+
+    used = set()
+    rows = []
+    for gap, ratio, low, high in sorted(candidates, key=lambda pair: pair[0]):
+        keep = low.origin not in used and high.origin not in used
+        if keep:
+            used.update([low.origin, high.origin])
+        rows.append({
+            "low_start": low.target_start, "high_start": high.target_start,
+            "relative_gap": gap, "rough_ratio": ratio, "selected": keep,
+            "power_delta": high.mean_power - low.mean_power,
+            **{m + "_mae_delta": getattr(high, m + "_mae") - getattr(low, m + "_mae")
+               for m in MODELS},
+        })
+    return pd.DataFrame(rows)
 
 
 def summarize(frame, predictions_dir, output):
@@ -156,6 +186,7 @@ def summarize(frame, predictions_dir, output):
     tables = {
         "test_comparison_scores": overall, "scenario_scores": scenarios,
         "window_scores": by_window, "windows": windows, "strata": strata,
+        "pairs": match_windows(test),
         "case_errors": selected[["ds", "model", "absolute_error"]],
     }
     for name, table in tables.items():

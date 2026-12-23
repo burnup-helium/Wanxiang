@@ -1,20 +1,17 @@
 {
-  "training_windows": 97,
-  "scenario_threshold": 0.07165570593318392,
   "origin": "2019-05-12T17:30:00",
   "target_start": "2019-05-12T17:45:00",
   "target_end": "2019-05-13T17:30:00",
   "nwp_change": 0.6172029082227588,
+  "scenario": "higher_change",
+  "scenario_threshold": 0.07165570593318392,
+  "training_windows": 97,
   "mae": {
-    "SeasonalNaive": 0.8485106979166667,
     "AutoRidge": 0.5232778017265503,
-    "DirectRidgeTuned": 0.14616367925791862
+    "DirectRidgeTuned": 0.14616367925791865,
+    "SeasonalNaive": 0.8485106979166667
   },
-  "previous_observed_ghi_peak": 791.0,
-  "target_observed_ghi_peak": 1020.0,
-  "target_nwp_ghi_peak": 933.76,
   "previous_power_peak": 4.187109,
   "target_power_peak": 4.6125,
-  "target_nwp_ghi_peak_time": "2019-05-13T04:15:00",
-  "target_observed_ghi_peak_time": "2019-05-13T04:15:00"
+  "target_nwp_ghi_mae": 29.984895833333336
 }
