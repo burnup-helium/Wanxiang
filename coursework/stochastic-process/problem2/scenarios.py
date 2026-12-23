@@ -167,6 +167,17 @@ def summarize(frame, predictions_dir, output):
     strata = strata.reindex(all_bins).reset_index()
     strata["n"] = strata.n.fillna(0).astype(int)
 
+    # Pool all 96-point windows before taking the square root; empty strata stay NaN.
+    strata_points = forecasts.merge(
+        test[["origin", "level_bin", "rough_group"]],
+        on="origin", validate="m:1")
+    strata_rmse = (
+        strata_points.groupby(["level_bin", "rough_group", "model"])
+        .squared_error.mean().pow(0.5).unstack("model").reindex(all_bins)
+    )
+    for name in MODELS:
+        strata[name + "_rmse"] = strata_rmse[name].to_numpy()
+
     case = by_window.loc[by_window.model == MODELS[0]].sort_values(
         ["mae", "origin"], ascending=[False, True]).iloc[0]
     selected = forecasts.loc[forecasts.origin == case.origin]
